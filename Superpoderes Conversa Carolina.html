@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual dos Superpoderes da Conversa — Carolina</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1028;--yellow:#ffd93d;--pink:#ff4d8d;--mint:#00c8a0;
+  --purple:#7c3aed;--orange:#ff6b35;--blue:#2563eb;--red:#ef4444;
+  --cream:#fffbf0;--paper:#fff9ee;
+}
+
+/* Halftone pattern background */
+body{
+  font-family:'Comic Neue',cursive;
+  background:var(--cream);
+  background-image:radial-gradient(circle, #ffd93d22 1px, transparent 1px);
+  background-size:18px 18px;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:var(--ink);
+  border-bottom:4px solid var(--yellow);
+  padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:6px;
+  position:sticky;top:0;z-index:200;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;padding:12px 0;
+}
+.brand-title{
+  font-family:'Bangers',cursive;font-size:22px;
+  color:var(--yellow);letter-spacing:.05em;
+  text-shadow:2px 2px 0 var(--pink);
+}
+.brand-sub{font-size:11px;color:rgba(255,255,255,.6);font-weight:700;margin-top:-2px}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;padding:8px 0}
+.tab{
+  background:transparent;border:2.5px solid rgba(255,255,255,.25);
+  color:rgba(255,255,255,.7);font-family:'Bangers',cursive;
+  font-size:13px;letter-spacing:.05em;
+  padding:6px 14px;border-radius:6px;cursor:pointer;
+  transition:all .15s;white-space:nowrap;
+}
+.tab:hover{background:rgba(255,255,255,.12);border-color:var(--yellow);color:#fff}
+.tab.active{background:var(--yellow);color:var(--ink);border-color:var(--yellow);
+  box-shadow:3px 3px 0 var(--orange);}
+
+/* ── SECTIONS ── */
+.sec{display:none;padding:24px 18px 60px;max-width:800px;margin:0 auto}
+.sec.active{display:block;animation:popIn .25s ease}
+@keyframes popIn{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* ── COMIC PANEL LAYOUT ── */
+.panel-grid{
+  display:grid;
+  gap:16px;
+  margin-bottom:20px;
+}
+.g1{grid-template-columns:1fr}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g21{grid-template-columns:2fr 1fr}
+.g12{grid-template-columns:1fr 2fr}
+@media(max-width:560px){.g2,.g3,.g21,.g12{grid-template-columns:1fr}}
+
+/* ── COMIC PANEL ── */
+.panel{
+  background:#fff;
+  border:3px solid var(--ink);
+  border-radius:10px;
+  padding:18px;
+  position:relative;
+  box-shadow:4px 4px 0 var(--ink);
+  overflow:hidden;
+}
+.panel::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;
+  border-radius:8px 8px 0 0;
+}
+.p-yellow::before{background:var(--yellow)}
+.p-pink::before{background:var(--pink)}
+.p-mint::before{background:var(--mint)}
+.p-purple::before{background:var(--purple)}
+.p-orange::before{background:var(--orange)}
+.p-blue::before{background:var(--blue)}
+.p-red::before{background:var(--red)}
+
+/* ── HERO BANNER ── */
+.hero-banner{
+  background:var(--ink);
+  border:4px solid var(--yellow);
+  border-radius:14px;
+  padding:28px 24px;
+  margin-bottom:22px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:6px 6px 0 var(--yellow);
+}
+.hero-banner::after{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,var(--yellow)22 0%,transparent 70%);
+  opacity:.3;
+}
+.hero-tag{
+  font-family:'Bangers',cursive;font-size:12px;letter-spacing:.14em;
+  color:var(--yellow);background:rgba(255,211,61,.18);
+  display:inline-block;padding:3px 12px;border-radius:20px;
+  border:1.5px solid rgba(255,211,61,.4);margin-bottom:10px;
+}
+.hero-title{
+  font-family:'Bangers',cursive;font-size:36px;
+  color:#fff;letter-spacing:.05em;line-height:1.1;
+  text-shadow:3px 3px 0 var(--pink);margin-bottom:8px;
+}
+.hero-desc{font-size:14px;color:rgba(255,255,255,.8);line-height:1.65;max-width:480px;font-weight:700}
+
+/* ── SUPERPOWER CARD ── */
+.power-card{
+  background:#fff;
+  border:3px solid var(--ink);
+  border-radius:12px;
+  padding:0;
+  box-shadow:5px 5px 0 var(--ink);
+  overflow:hidden;
+  transition:transform .15s;
+  cursor:default;
+}
+.power-card:hover{transform:translateY(-3px) rotate(-1deg)}
+.power-header{
+  padding:16px 18px 12px;
+  display:flex;align-items:center;gap:12px;
+}
+.power-num{
+  width:42px;height:42px;border-radius:50%;
+  border:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bangers',cursive;font-size:20px;
+  flex-shrink:0;
+}
+.power-title{font-family:'Bangers',cursive;font-size:20px;letter-spacing:.04em;line-height:1.2}
+.power-subtitle{font-size:12px;font-weight:700;color:#666;margin-top:1px}
+.power-body{padding:0 18px 16px;font-size:13.5px;line-height:1.65;font-weight:700;color:#333}
+.power-example{
+  margin:10px 18px 16px;
+  border-radius:8px;
+  padding:12px 14px;
+  font-size:13px;font-weight:700;font-style:italic;
+  border-left:4px solid;
+}
+.power-footer{
+  padding:10px 18px;
+  border-top:2.5px dashed rgba(0,0,0,.15);
+  font-size:12px;font-weight:700;
+  display:flex;align-items:center;gap:6px;
+}
+
+/* ── SPEECH BUBBLE ── */
+.bubble{
+  position:relative;
+  background:#fff;
+  border:3px solid var(--ink);
+  border-radius:18px;
+  padding:12px 16px;
+  font-size:14px;font-weight:700;
+  display:inline-block;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.bubble::after{
+  content:'';position:absolute;bottom:-14px;left:22px;
+  width:0;height:0;
+  border-left:10px solid transparent;
+  border-right:6px solid transparent;
+  border-top:14px solid var(--ink);
+}
+.bubble.right::after{left:auto;right:22px}
+.bubble.think{border-style:dashed}
+.bubble.think::after{display:none}
+.bubble.shout{
+  background:var(--yellow);
+  transform:rotate(-1deg);
+  border-color:var(--orange);
+  box-shadow:3px 3px 0 var(--orange);
+}
+.bubble.shout::after{border-top-color:var(--orange)}
+
+/* ── CHARACTER SVG WRAP ── */
+.char-wrap{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:14px 0;flex-wrap:wrap}
+
+/* ── TRAFFIC LIGHT ── */
+.traffic{
+  background:var(--ink);
+  border:3px solid var(--ink);
+  border-radius:14px;
+  padding:10px 16px;
+  display:flex;gap:10px;align-items:center;
+  box-shadow:4px 4px 0 var(--ink);
+}
+.tlight{width:28px;height:28px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);flex-shrink:0;transition:all .2s}
+.tl-red{background:var(--red)}
+.tl-yellow{background:var(--yellow)}
+.tl-green{background:var(--mint)}
+.traffic-text{font-family:'Bangers',cursive;font-size:17px;color:#fff;letter-spacing:.04em}
+
+/* ── RULE BADGE ── */
+.rule-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--yellow);color:var(--ink);
+  border:2.5px solid var(--ink);border-radius:20px;
+  padding:5px 14px;font-family:'Bangers',cursive;
+  font-size:14px;letter-spacing:.05em;
+  box-shadow:2px 2px 0 var(--ink);
+  margin:4px 3px;
+}
+
+/* ── STARBURST ── */
+.starburst{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Bangers',cursive;font-size:13px;letter-spacing:.04em;
+  color:#fff;text-align:center;
+  width:72px;height:72px;
+  background:var(--pink);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  flex-shrink:0;
+  box-shadow:none;
+}
+
+/* ── CHECKLIST ── */
+.clist{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.ci{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:10px 13px;border-radius:10px;cursor:pointer;
+  border:2.5px solid transparent;transition:all .15s;
+  background:var(--paper);
+}
+.ci:hover{background:var(--yellow);border-color:var(--orange)}
+.ci.done{background:#e0fdf4;border-color:var(--mint)}
+.ci-box{
+  width:24px;height:24px;border-radius:6px;
+  border:2.5px solid var(--ink);background:#fff;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  font-size:14px;transition:all .15s;margin-top:1px;
+}
+.ci.done .ci-box{background:var(--mint);border-color:var(--mint);color:#fff}
+.ci.done .ci-label{color:var(--mint);font-weight:700}
+.ci-label{font-size:14px;font-weight:700;color:var(--ink);line-height:1.5}
+
+/* ── ZAP / POW EFFECTS ── */
+.zap{
+  display:inline-block;
+  font-family:'Bangers',cursive;
+  font-size:18px;letter-spacing:.05em;
+  color:#fff;
+  padding:4px 12px;
+  border-radius:6px;
+  border:2.5px solid var(--ink);
+  box-shadow:2px 2px 0 var(--ink);
+  transform:rotate(-3deg);
+  margin:3px;
+}
+
+/* ── DIVIDER ── */
+.comic-divider{
+  text-align:center;margin:18px 0;
+  font-family:'Bangers',cursive;font-size:14px;
+  letter-spacing:.12em;color:var(--ink);opacity:.3;
+  display:flex;align-items:center;gap:10px;
+}
+.comic-divider::before,.comic-divider::after{content:'';flex:1;height:2px;background:var(--ink);opacity:.2}
+
+/* ── NOTE AREA ── */
+.note{
+  width:100%;border:2.5px solid var(--ink);
+  border-radius:10px;padding:11px 14px;
+  font-family:'Comic Neue',cursive;font-size:14px;font-weight:700;
+  color:var(--ink);background:var(--paper);
+  resize:vertical;min-height:56px;
+  outline:none;transition:border .15s;
+  line-height:1.5;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.note:focus{border-color:var(--pink);background:#fff}
+.note::placeholder{color:#aaa;font-style:italic;font-weight:400}
+.note-label{
+  font-family:'Bangers',cursive;font-size:14px;
+  letter-spacing:.04em;color:var(--ink);
+  margin:12px 0 5px;display:flex;align-items:center;gap:6px;
+}
+
+/* ── SESSION CARD ── */
+.session-step{
+  background:#fff;
+  border:3px solid var(--ink);
+  border-radius:12px;
+  margin-bottom:14px;
+  overflow:hidden;
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform .15s;
+}
+.session-step:hover{transform:translateX(3px)}
+.ss-header{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;
+}
+.ss-num{
+  width:44px;height:44px;border-radius:50%;
+  border:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bangers',cursive;font-size:22px;flex-shrink:0;
+}
+.ss-title{font-family:'Bangers',cursive;font-size:18px;letter-spacing:.04em}
+.ss-time{font-size:11px;font-weight:700;color:#888;margin-top:2px}
+.ss-body{padding:0 18px 16px;font-size:13.5px;font-weight:700;color:#333;line-height:1.65}
+.ss-tip{
+  margin:10px 18px 14px;
+  border-radius:8px;padding:11px 14px;
+  font-size:13px;font-weight:700;
+  display:flex;gap:10px;align-items:flex-start;
+  border-left:4px solid;
+}
+.tip-icon{font-size:18px;flex-shrink:0}
+
+/* ── OBSERVATION TABLE ── */
+.obs-table{width:100%;border-collapse:separate;border-spacing:0 8px;margin:12px 0}
+.obs-table th{
+  padding:10px 14px;
+  font-family:'Bangers',cursive;font-size:14px;letter-spacing:.05em;
+  background:var(--ink);color:#fff;text-align:left;
+}
+.obs-table th:first-child{border-radius:8px 0 0 8px}
+.obs-table th:last-child{border-radius:0 8px 8px 0}
+.obs-table td{
+  padding:10px 14px;background:#fff;
+  border-top:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);
+  font-size:13.5px;font-weight:700;line-height:1.5;
+  vertical-align:top;
+}
+.obs-table td:first-child{border-left:2px solid var(--ink);border-radius:8px 0 0 8px}
+.obs-table td:last-child{border-right:2px solid var(--ink);border-radius:0 8px 8px 0}
+.obs-table tr:hover td{background:var(--paper)}
+
+/* ── SCENE DIRECTION BOX ── */
+.scene-box{
+  background:var(--ink);border-radius:12px;
+  padding:16px 20px;margin:12px 0;
+  border:3px solid var(--yellow);
+  box-shadow:4px 4px 0 var(--yellow);
+}
+.scene-tag{
+  font-family:'Bangers',cursive;font-size:11px;
+  letter-spacing:.1em;color:var(--yellow);
+  margin-bottom:8px;display:block;
+}
+.scene-text{color:#fff;font-size:14px;font-weight:700;line-height:1.65}
+.scene-text em{color:var(--yellow);font-style:normal}
+
+/* tag pills */
+.tag-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:700;padding:5px 13px;
+  border-radius:20px;cursor:pointer;
+  border:2px solid var(--ink);
+  background:var(--paper);color:var(--ink);
+  transition:all .15s;
+}
+.tag:hover{background:var(--yellow)}
+.tag.sel{background:var(--mint);border-color:var(--mint);color:#fff}
+
+/* ── SCORE ── */
+.score-row{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.score-pill{
+  flex:1;min-width:80px;
+  background:#fff;border:3px solid var(--ink);
+  border-radius:10px;padding:12px 8px;text-align:center;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.score-val{font-family:'Bangers',cursive;font-size:28px}
+.score-lbl{font-size:11px;font-weight:700;margin-top:2px}
+
+/* scroll */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:4px;border:2px solid var(--ink)}
+
+@media print{.topbar,.tabs{display:none}.sec{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="brand">
+    <span style="font-size:26px;animation:spin 4s linear infinite">💬</span>
+    <div>
+      <div class="brand-title">Manual dos Superpoderes da Conversa</div>
+      <div class="brand-sub">Carolina · Regras Conversacionais · Pragmática</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="go('intro')">🌟 Início</button>
+    <button class="tab" onclick="go('rules')">⚡ Os Poderes</button>
+    <button class="tab" onclick="go('lights')">🚦 Sinaleiro</button>
+    <button class="tab" onclick="go('mission')">🎭 Missão</button>
+    <button class="tab" onclick="go('session')">📋 Sessão</button>
+  </div>
+</nav>
+<style>@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}</style>
+
+<!-- ══════════════════════════════ INTRO ══════════════════════════════ -->
+<div class="sec active" id="s-intro">
+
+  <div class="hero-banner">
+    <div class="hero-tag">✨ GUIA ESPECIAL DA CAROLINA</div>
+    <div class="hero-title">Superpoderes<br>da Conversa!</div>
+    <div class="hero-desc">Toda boa conversa tem regras secretas — como um jogo com superpoderes! Quem aprende essas regras consegue se comunicar melhor, fazer amizades mais fácil e evitar mal-entendidos! 🦸‍♀️💬</div>
+  </div>
+
+  <div class="panel-grid g2">
+    <div class="panel p-yellow">
+      <div style="font-family:'Bangers',cursive;font-size:18px;letter-spacing:.04em;margin-bottom:10px">O que são as regras da conversa?</div>
+      <p style="font-size:13.5px;font-weight:700;line-height:1.65;color:#333">
+        Quando duas pessoas conversam, existe um "código secreto" que todos usam sem perceber. São como regras de um jogo — quem sabe as regras joga melhor!
+      </p>
+      <div style="margin-top:12px">
+        <span class="zap" style="background:var(--yellow);color:var(--ink)">AGUARDAR</span>
+        <span class="zap" style="background:var(--pink)">ESCUTAR</span>
+        <span class="zap" style="background:var(--mint);color:var(--ink)">CONTRIBUIR</span>
+        <span class="zap" style="background:var(--purple)">AJUSTAR</span>
+      </div>
+    </div>
+    <div class="panel p-pink">
+      <div style="font-family:'Bangers',cursive;font-size:18px;letter-spacing:.04em;margin-bottom:10px">Por que aprender isso?</div>
+      <div class="clist">
+        <div class="ci done"><div class="ci-box">★</div><div class="ci-label">Fazer amizades fica mais fácil</div></div>
+        <div class="ci done"><div class="ci-box">★</div><div class="ci-label">Evitar mal-entendidos chatos</div></div>
+        <div class="ci done"><div class="ci-box">★</div><div class="ci-label">As pessoas entendem o que você quer dizer</div></div>
+        <div class="ci done"><div class="ci-box">★</div><div class="ci-label">Você entende o que elas querem dizer</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel p-mint">
+    <div style="font-family:'Bangers',cursive;font-size:18px;letter-spacing:.04em;margin-bottom:14px">⚡ Os 7 Superpoderes que você vai aprender</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span class="rule-badge" style="background:var(--yellow)">1. Tomada de Turno</span>
+      <span class="rule-badge" style="background:var(--pink);color:#fff">2. Manutenção de Tópico</span>
+      <span class="rule-badge" style="background:var(--mint);color:#fff">3. Relevância</span>
+      <span class="rule-badge" style="background:var(--purple);color:#fff">4. Ajuste ao Interlocutor</span>
+      <span class="rule-badge" style="background:var(--orange);color:#fff">5. Reparo Conversacional</span>
+      <span class="rule-badge" style="background:var(--blue);color:#fff">6. Marcadores de Atenção</span>
+      <span class="rule-badge" style="background:var(--red);color:#fff">7. Intenção Comunicativa</span>
+    </div>
+  </div>
+
+  <div class="char-wrap" style="background:#fff;border:3px solid var(--ink);border-radius:14px;padding:18px;box-shadow:5px 5px 0 var(--ink)">
+    <svg width="320" height="160" viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
+      <!-- Person A -->
+      <circle cx="60" cy="55" r="22" fill="#f4a261" stroke="#1a1028" stroke-width="2"/>
+      <rect x="45" y="76" width="30" height="38" rx="7" fill="#ff4d8d" stroke="#1a1028" stroke-width="2"/>
+      <line x1="45" y1="86" x2="30" y2="102" stroke="#f4a261" stroke-width="5" stroke-linecap="round"/>
+      <line x1="75" y1="86" x2="90" y2="102" stroke="#f4a261" stroke-width="5" stroke-linecap="round"/>
+      <line x1="50" y1="114" x2="46" y2="138" stroke="#f4a261" stroke-width="6" stroke-linecap="round"/>
+      <line x1="70" y1="114" x2="74" y2="138" stroke="#f4a261" stroke-width="6" stroke-linecap="round"/>
+      <!-- hair -->
+      <ellipse cx="60" cy="40" rx="22" ry="12" fill="#6d4c41"/>
+      <ellipse cx="40" cy="52" rx="9" ry="14" fill="#6d4c41"/>
+      <ellipse cx="80" cy="52" rx="9" ry="14" fill="#6d4c41"/>
+      <!-- face -->
+      <circle cx="54" cy="54" r="3" fill="#1a1028"/>
+      <circle cx="66" cy="54" r="3" fill="#1a1028"/>
+      <path d="M54 62 Q60 67 66 62" stroke="#1a1028" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- Speech bubble A -->
+      <rect x="92" y="22" width="100" height="44" rx="12" fill="#ffd93d" stroke="#1a1028" stroke-width="2.5"/>
+      <polygon points="96,54 82,68 104,60" fill="#ffd93d" stroke="#1a1028" stroke-width="2"/>
+      <text x="142" y="42" font-family="Bangers,cursive" font-size="13" fill="#1a1028" text-anchor="middle">Você gosta</text>
+      <text x="142" y="58" font-family="Bangers,cursive" font-size="13" fill="#1a1028" text-anchor="middle">de música? 🎵</text>
+
+      <!-- Person B -->
+      <circle cx="260" cy="55" r="22" fill="#f4a261" stroke="#1a1028" stroke-width="2"/>
+      <rect x="245" y="76" width="30" height="38" rx="7" fill="#7c3aed" stroke="#1a1028" stroke-width="2"/>
+      <line x1="245" y1="86" x2="230" y2="102" stroke="#f4a261" stroke-width="5" stroke-linecap="round"/>
+      <line x1="275" y1="86" x2="290" y2="102" stroke="#f4a261" stroke-width="5" stroke-linecap="round"/>
+      <line x1="250" y1="114" x2="246" y2="138" stroke="#f4a261" stroke-width="6" stroke-linecap="round"/>
+      <line x1="270" y1="114" x2="274" y2="138" stroke="#f4a261" stroke-width="6" stroke-linecap="round"/>
+      <!-- hair short -->
+      <ellipse cx="260" cy="40" rx="22" ry="10" fill="#1a1028"/>
+      <!-- face -->
+      <circle cx="254" cy="54" r="3" fill="#1a1028"/>
+      <circle cx="266" cy="54" r="3" fill="#1a1028"/>
+      <path d="M254 62 Q260 67 266 62" stroke="#1a1028" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- Speech bubble B -->
+      <rect x="128" y="88" width="100" height="44" rx="12" fill="#00c8a0" stroke="#1a1028" stroke-width="2.5"/>
+      <polygon points="224,100 238,88 232,114" fill="#00c8a0" stroke="#1a1028" stroke-width="2"/>
+      <text x="178" y="108" font-family="Bangers,cursive" font-size="13" fill="#1a1028" text-anchor="middle">Sim! Amo</text>
+      <text x="178" y="124" font-family="Bangers,cursive" font-size="13" fill="#1a1028" text-anchor="middle">pop! E você? 🎤</text>
+
+      <!-- Arrow of conversation flow -->
+      <path d="M115 80 Q160 65 205 92" stroke="#1a1028" stroke-width="2" fill="none" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#1a1028"/>
+        </marker>
+      </defs>
+    </svg>
+    <div style="max-width:180px">
+      <div style="font-family:'Bangers',cursive;font-size:16px;letter-spacing:.04em;margin-bottom:8px">Uma boa conversa é uma troca!</div>
+      <p style="font-size:13px;font-weight:700;color:#555;line-height:1.6">Como uma partida de tênis: uma pessoa fala, a outra responde, e assim vai! Ninguém fica segurando a raquete sozinho. 🎾</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ RULES ══════════════════════════════ -->
+<div class="sec" id="s-rules">
+  <div class="hero-banner">
+    <div class="hero-tag">⚡ OS 7 SUPERPODERES</div>
+    <div class="hero-title">Aprenda cada<br>poder!</div>
+    <div class="hero-desc">Cada superpower tem um nome, uma descrição e exemplos reais. Leia, discuta e marque os que já usa bem!</div>
+  </div>
+
+  <!-- PODER 1 -->
+  <div class="power-card">
+    <div class="power-header" style="background:#fff9d6;border-bottom:2.5px solid var(--ink)">
+      <div class="power-num" style="background:var(--yellow);color:var(--ink)">1</div>
+      <div>
+        <div class="power-title" style="color:var(--ink)">⏰ Tomada de Turno</div>
+        <div class="power-subtitle">Saber quando é a SUA vez de falar</div>
+      </div>
+      <div class="starburst" style="margin-left:auto">TURNO!</div>
+    </div>
+    <div class="power-body">
+      Na conversa, cada pessoa tem a <strong>sua vez</strong> de falar. É como um jogo de perguntas e respostas — você fala, a outra pessoa fala, e assim vai. Interromper é como entrar no time do adversário no meio da jogada!
+    </div>
+    <div class="power-example" style="background:#fff9d6;border-color:var(--yellow)">
+      ✅ <strong>Funciona:</strong> "Eu adoro K-pop! — <em>[pausa]</em> — E você, o que gosta de ouvir?"<br><br>
+      ❌ <strong>Não funciona:</strong> Começar a falar enquanto o outro ainda está no meio da frase.
+    </div>
+    <div class="power-footer" style="background:var(--yellow)">
+      <span>🔍</span><span>Pistas de que é sua vez: a pessoa fez uma pausa, fez uma pergunta ou olhou pra você!</span>
+    </div>
+  </div>
+
+  <div class="comic-divider">— — — — —</div>
+
+  <!-- PODER 2 -->
+  <div class="power-card">
+    <div class="power-header" style="background:#fce4ec;border-bottom:2.5px solid var(--ink)">
+      <div class="power-num" style="background:var(--pink);color:#fff">2</div>
+      <div>
+        <div class="power-title" style="color:var(--pink)">🧵 Manutenção de Tópico</div>
+        <div class="power-subtitle">Segurar o fio da conversa</div>
+      </div>
+      <div class="starburst" style="background:var(--pink);margin-left:auto">FOCO!</div>
+    </div>
+    <div class="power-body">
+      Quando alguém começa um assunto, a conversa fica boa quando as duas pessoas <strong>ficam naquele assunto</strong> um tempo. Mudar de assunto do nada deixa a outra pessoa confusa — como trocar de canal na metade do filme!
+    </div>
+    <div class="power-example" style="background:#fce4ec;border-color:var(--pink)">
+      ✅ <strong>Funciona:</strong> "Você foi à festa? — Fui! Foi ótima! — Tinha muita gente? — Tinha sim, mas..."<br><br>
+      ❌ <strong>Não funciona:</strong> "Você foi à festa? — Fui. — Meu gato fez uma coisa engraçada ontem..."
+    </div>
+    <div class="power-footer" style="background:var(--pink);color:#fff">
+      <span>💡</span><span>Para mudar de assunto, use pontes: "Ah, me lembrou uma coisa..." ou "Por falar nisso..."</span>
+    </div>
+  </div>
+
+  <div class="comic-divider">— — — — —</div>
+
+  <!-- PODER 3 -->
+  <div class="power-card">
+    <div class="power-header" style="background:#e0fdf4;border-bottom:2.5px solid var(--ink)">
+      <div class="power-num" style="background:var(--mint);color:#fff">3</div>
+      <div>
+        <div class="power-title" style="color:var(--mint)">🎯 Relevância</div>
+        <div class="power-subtitle">Falar o que faz sentido naquele momento</div>
+      </div>
+      <div class="starburst" style="background:var(--mint);color:#fff;margin-left:auto">FAZ<br>SENTIDO!</div>
+    </div>
+    <div class="power-body">
+      O que você fala precisa <strong>ter a ver</strong> com o que está sendo conversado. Não precisa ser exatamente sobre o mesmo assunto, mas precisa fazer sentido no contexto. É como peças de quebra-cabeça — cada peça encaixa com as outras!
+    </div>
+    <div class="power-example" style="background:#e0fdf4;border-color:var(--mint)">
+      ✅ <strong>Funciona:</strong> "Que aula chata! — Né?! A professora falou por 1 hora sem parar."<br><br>
+      ❌ <strong>Não funciona:</strong> "Que aula chata! — Eu como 3 refeições por dia."
+    </div>
+    <div class="power-footer" style="background:var(--mint);color:#fff">
+      <span>🤔</span><span>Antes de falar, pensa: "Isso tem a ver com o que estamos conversando?"</span>
+    </div>
+  </div>
+
+  <div class="comic-divider">— — — — —</div>
+
+  <!-- PODER 4 -->
+  <div class="power-card">
+    <div class="power-header" style="background:#f3e8ff;border-bottom:2.5px solid var(--ink)">
+      <div class="power-num" style="background:var(--purple);color:#fff">4</div>
+      <div>
+        <div class="power-title" style="color:var(--purple)">🪞 Ajuste ao Interlocutor</div>
+        <div class="power-subtitle">Falar diferente com pessoas diferentes</div>
+      </div>
+      <div class="starburst" style="background:var(--purple);margin-left:auto">SE ADAPTA!</div>
+    </div>
+    <div class="power-body">
+      Você não fala igual com todo mundo — e nem deveria! Com a melhor amiga você fala de um jeito; com a professora, de outro; com um bebê, de outro. Isso se chama <strong>ajuste ao interlocutor</strong> — e é um superpoder muito importante!
+    </div>
+
+    <div style="padding:0 18px 14px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="flex:1;min-width:120px;background:#f3e8ff;border:2px solid var(--purple);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:22px">👧</div>
+          <div style="font-family:'Bangers',cursive;font-size:13px;color:var(--purple)">Com amiga</div>
+          <div style="font-size:12px;font-weight:700;margin-top:4px">"Cara, que situação kkkk"</div>
+        </div>
+        <div style="flex:1;min-width:120px;background:#fff9d6;border:2px solid var(--yellow);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:22px">👩‍🏫</div>
+          <div style="font-family:'Bangers',cursive;font-size:13px;color:var(--ink)">Com professora</div>
+          <div style="font-size:12px;font-weight:700;margin-top:4px">"Professora, tive uma dúvida..."</div>
+        </div>
+        <div style="flex:1;min-width:120px;background:#e0fdf4;border:2px solid var(--mint);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:22px">👶</div>
+          <div style="font-family:'Bangers',cursive;font-size:13px;color:var(--mint)">Com criancinha</div>
+          <div style="font-size:12px;font-weight:700;margin-top:4px">"Oi! Que bonequinho você tem!"</div>
+        </div>
+      </div>
+    </div>
+    <div class="power-footer" style="background:var(--purple);color:#fff">
+      <span>✨</span><span>Pergunte-se: "Com quem estou falando? O que essa pessoa espera ouvir?"</span>
+    </div>
+  </div>
+
+  <div class="comic-divider">— — — — —</div>
+
+  <!-- PODER 5 -->
+  <div class="power-card">
+    <div class="power-header" style="background:#fff0e6;border-bottom:2.5px solid var(--ink)">
+      <div class="power-num" style="background:var(--orange);color:#fff">5</div>
+      <div>
+        <div class="power-title" style="color:var(--orange)">🔧 Reparo Conversacional</div>
+        <div class="power-subtitle">Consertar quando a conversa quebra</div>
+      </div>
+      <div class="starburst" style="background:var(--orange);margin-left:auto">CONSERTA!</div>
+    </div>
+    <div class="power-body">
+      Às vezes a conversa "quebra" — a outra pessoa não entendeu, você falou errado, ou houve um mal-entendido. O reparo é o poder de <strong>perceber isso e consertar</strong>! É normal acontecer — os bons conversadores sabem reparar!
+    </div>
+    <div class="power-example" style="background:#fff0e6;border-color:var(--orange)">
+      🔧 <strong>Quando você não entendeu:</strong> "Espera, não entendi. Você disse que...?"<br><br>
+      🔧 <strong>Quando você falou errado:</strong> "Quer dizer, eu quis dizer que..."<br><br>
+      🔧 <strong>Quando a outra pessoa ficou confusa:</strong> "Deixa eu explicar melhor..."
+    </div>
+    <div class="power-footer" style="background:var(--orange);color:#fff">
+      <span>🚨</span><span>Sinal de que precisa reparar: silêncio estranho, cara de confusão ou a pessoa responde algo sem sentido.</span>
+    </div>
+  </div>
+
+  <div class="comic-divider">— — — — —</div>
+
+  <!-- PODER 6 -->
+  <div class="power-card">
+    <div class="power-header" style="background:#e8f1fc;border-bottom:2.5px solid var(--ink)">
+      <div class="power-num" style="background:var(--blue);color:#fff">6</div>
+      <div>
+        <div class="power-title" style="color:var(--blue)">👂 Marcadores de Atenção</div>
+        <div class="power-subtitle">Mostrar que você está ouvindo!</div>
+      </div>
+      <div class="starburst" style="background:var(--blue);margin-left:auto">MOSTRA<br>QUE OUVE!</div>
+    </div>
+    <div class="power-body">
+      Enquanto alguém fala, você precisa mostrar que está prestando atenção — não de boca fechada como uma estátua! Pequenos sinais mostram que você está presente na conversa.
+    </div>
+    <div style="padding:0 18px 14px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <div style="background:#e8f1fc;border:2px solid var(--blue);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px">
+          😊 Sorrir
+        </div>
+        <div style="background:#e8f1fc;border:2px solid var(--blue);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px">
+          🙂‍↕️ Balançar a cabeça
+        </div>
+        <div style="background:#e8f1fc;border:2px solid var(--blue);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px">
+          👀 Olhar para a pessoa
+        </div>
+        <div style="background:#e8f1fc;border:2px solid var(--blue);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px">
+          💬 "Entendi!", "É mesmo?", "Nossa!"
+        </div>
+        <div style="background:#e8f1fc;border:2px solid var(--blue);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px">
+          ❓ Perguntas sobre o que foi dito
+        </div>
+      </div>
+    </div>
+    <div class="power-footer" style="background:var(--blue);color:#fff">
+      <span>💡</span><span>Atenção: olhar pro celular, responder com um "hm" e não perguntar nada não é suficiente!</span>
+    </div>
+  </div>
+
+  <div class="comic-divider">— — — — —</div>
+
+  <!-- PODER 7 -->
+  <div class="power-card">
+    <div class="power-header" style="background:#fee2e2;border-bottom:2.5px solid var(--ink)">
+      <div class="power-num" style="background:var(--red);color:#fff">7</div>
+      <div>
+        <div class="power-title" style="color:var(--red)">🔮 Intenção Comunicativa</div>
+        <div class="power-subtitle">Entender o que a pessoa QUIS dizer</div>
+      </div>
+      <div class="starburst" style="background:var(--red);margin-left:auto">LÊ A<br>MENTE!</div>
+    </div>
+    <div class="power-body">
+      As pessoas raramente falam exatamente o que querem dizer. A intenção real fica nas <strong>entrelinhas</strong> — no tom de voz, na expressão, no contexto. Esse é o superpoder mais difícil e mais importante!
+    </div>
+    <div class="power-example" style="background:#fee2e2;border-color:var(--red)">
+      🔮 <strong>Exemplo 1:</strong> Mãe diz "Nossa, que bagunça aqui." — ela quer que você arrume!<br><br>
+      🔮 <strong>Exemplo 2:</strong> Amiga diz "Tá bom..." (sem empolgação) — ela pode não estar contente.<br><br>
+      🔮 <strong>Exemplo 3:</strong> "Você tem horas?" — a pessoa quer saber as horas, não uma resposta "sim/não"!
+    </div>
+    <div class="power-footer" style="background:var(--red);color:#fff">
+      <span>🕵️</span><span>Pergunta mágica: "O que essa pessoa está precisando ou sentindo agora?"</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SINALEIRO ══════════════════════════════ -->
+<div class="sec" id="s-lights">
+  <div class="hero-banner">
+    <div class="hero-tag">🚦 SINALEIRO DA CONVERSA</div>
+    <div class="hero-title">Verde, Amarelo<br>ou Vermelho?</div>
+    <div class="hero-desc">Use esse sinaleiro para avaliar qualquer conversa — sua ou de outra pessoa. Toque nos exemplos para marcar o que observou!</div>
+  </div>
+
+  <!-- VERDE -->
+  <div class="panel p-mint" style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--mint);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🟢</div>
+      <div>
+        <div style="font-family:'Bangers',cursive;font-size:20px;color:var(--mint)">VERDE — Conversa fluindo!</div>
+        <div style="font-size:12px;font-weight:700;color:#555">Tudo certo, continue assim!</div>
+      </div>
+    </div>
+    <div class="clist" id="greenList">
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">Espera a pessoa terminar antes de falar</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">Responde sobre o que foi dito (mantém o tópico)</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">Faz perguntas sobre o que o outro falou</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">Olha para a pessoa enquanto ela fala</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">Adapta o jeito de falar conforme a situação</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">Pede esclarecimento quando não entende algo</div></div>
+    </div>
+  </div>
+
+  <!-- AMARELO -->
+  <div class="panel p-yellow" style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🟡</div>
+      <div>
+        <div style="font-family:'Bangers',cursive;font-size:20px;color:var(--ink)">AMARELO — Atenção!</div>
+        <div style="font-size:12px;font-weight:700;color:#555">Pode continuar, mas com cuidado!</div>
+      </div>
+    </div>
+    <div class="clist">
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">!</div><div class="ci-label">Muda de assunto antes de explorar o atual</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">!</div><div class="ci-label">Resposta curta demais, sem contribuir com nada novo</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">!</div><div class="ci-label">Não percebe que a outra pessoa está tentando encerrar</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">!</div><div class="ci-label">Fala muito sobre si mesmo sem perguntar sobre o outro</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">!</div><div class="ci-label">Responde ao pé da letra quando era uma expressão figurada</div></div>
+    </div>
+  </div>
+
+  <!-- VERMELHO -->
+  <div class="panel p-red" style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+      <div style="width:44px;height:44px;border-radius:50%;background:var(--red);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🔴</div>
+      <div>
+        <div style="font-family:'Bangers',cursive;font-size:20px;color:var(--red)">VERMELHO — Para e repara!</div>
+        <div style="font-size:12px;font-weight:700;color:#555">A conversa precisa ser consertada!</div>
+      </div>
+    </div>
+    <div class="clist">
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✗</div><div class="ci-label">Interrompe com frequência sem perceber</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✗</div><div class="ci-label">Responde algo totalmente fora do contexto</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✗</div><div class="ci-label">Não percebe que a outra pessoa está irritada ou chateada</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✗</div><div class="ci-label">Não pede esclarecimento e fica com entendimento errado</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✗</div><div class="ci-label">Usa palavreado muito informal em situação formal (ou vice-versa)</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✗</div><div class="ci-label">Não dá pistas de que está ouvindo (silêncio total, sem reações)</div></div>
+    </div>
+  </div>
+
+  <!-- MINI GAME -->
+  <div class="panel p-purple">
+    <div style="font-family:'Bangers',cursive;font-size:18px;letter-spacing:.04em;color:var(--purple);margin-bottom:12px">🎮 Mini jogo — Verde, Amarelo ou Vermelho?</div>
+    <p style="font-size:13.5px;font-weight:700;color:#333;margin-bottom:14px">Leia cada situação e toque na cor que você escolheria!</p>
+
+    <div id="gameItems"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ MISSÃO / TEATRALIZAÇÃO ══════════════════════════════ -->
+<div class="sec" id="s-mission">
+  <div class="hero-banner">
+    <div class="hero-tag">🎭 MISSÃO DA SEMANA</div>
+    <div class="hero-title">Você é a<br>Detetive!</div>
+    <div class="hero-desc">Você observou alguém conversando essa semana. Agora vai usar o que aprendeu para analisar e teatralizar o que viu! Isso é ser uma verdadeira detetive das conversas! 🕵️‍♀️</div>
+  </div>
+
+  <!-- Ficha de observação -->
+  <div class="panel p-yellow">
+    <div style="font-family:'Bangers',cursive;font-size:20px;letter-spacing:.04em;margin-bottom:16px">📋 Ficha de Observação da Detetive</div>
+
+    <div class="note-label">👤 Quem você observou? (pode ser personagem, não precisa de nome real)</div>
+    <textarea class="note" rows="2" placeholder="Ex: duas amigas na escola, minha mãe no telefone, um personagem de série..."></textarea>
+
+    <div class="note-label">📍 Onde aconteceu?</div>
+    <textarea class="note" rows="2" placeholder="Ex: corredor da escola, sala de casa, parque..."></textarea>
+
+    <div class="note-label">💬 O que estava sendo conversado? (tema geral)</div>
+    <textarea class="note" rows="2" placeholder="Sobre o quê falavam?"></textarea>
+
+    <div class="note-label">⭐ O que chamou sua atenção nessa conversa?</div>
+    <textarea class="note" rows="3" placeholder="O que foi diferente, engraçado, estranho ou interessante?"></textarea>
+  </div>
+
+  <!-- Checklist dos poderes observados -->
+  <div class="panel p-mint">
+    <div style="font-family:'Bangers',cursive;font-size:20px;letter-spacing:.04em;margin-bottom:6px">⚡ Quais superpoderes você viu em ação?</div>
+    <p style="font-size:13px;font-weight:700;color:#555;margin-bottom:12px">Marque os que apareceram na conversa que você observou</p>
+    <div class="clist">
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">⏰ Tomada de turno — esperaram a vez?</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">🧵 Manutenção de tópico — ficaram no mesmo assunto?</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">🎯 Relevância — o que falaram tinha a ver com o contexto?</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">🪞 Ajuste ao interlocutor — mudaram o jeito de falar?</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">🔧 Reparo conversacional — consertaram algum mal-entendido?</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">👂 Marcadores de atenção — mostraram que estavam ouvindo?</div></div>
+      <div class="ci" onclick="this.classList.toggle('done')"><div class="ci-box">✓</div><div class="ci-label">🔮 Intenção comunicativa — disseram algo "nas entrelinhas"?</div></div>
+    </div>
+  </div>
+
+  <!-- Roteiro da teatralização -->
+  <div class="panel p-pink">
+    <div style="font-family:'Bangers',cursive;font-size:20px;letter-spacing:.04em;margin-bottom:6px">🎬 Roteiro da Teatralização</div>
+    <p style="font-size:13px;font-weight:700;color:#555;margin-bottom:14px">Monte aqui como você vai apresentar a cena para a Lari na sessão!</p>
+
+    <div class="scene-box">
+      <span class="scene-tag">🎬 ESTRUTURA DA TEATRALIZAÇÃO</span>
+      <div class="scene-text">
+        <em>Apresentação:</em> conte quem são os personagens e onde estão.<br><br>
+        <em>A cena:</em> mostre a conversa — você pode fazer os dois personagens, ou a Lari faz um e você faz o outro!<br><br>
+        <em>A análise:</em> depois da cena, vocês conversam juntas: "O que deu certo? O que deu errado? Por quê?"
+      </div>
+    </div>
+
+    <div class="note-label">🎭 Escreva aqui as falas que você lembra (ou inventa baseada no que viu)</div>
+    <textarea class="note" rows="5" placeholder="Personagem A: '...'&#10;Personagem B: '...'&#10;Personagem A: '...'&#10;(e assim vai!)"></textarea>
+
+    <div class="note-label">🕵️ O que você quer destacar na análise?</div>
+    <textarea class="note" rows="3" placeholder="Ex: 'Aqui ela interrompeu no meio da frase' ou 'Aqui ela mudou de assunto sem conexão'..."></textarea>
+  </div>
+
+  <!-- Sinaleiro da cena observada -->
+  <div class="panel p-purple">
+    <div style="font-family:'Bangers',cursive;font-size:20px;letter-spacing:.04em;margin-bottom:12px">🚦 Como foi a conversa que você observou?</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="traffic" onclick="selectSig(this,'green')" style="cursor:pointer;transition:all .2s">
+        <div class="tlight tl-green"></div>
+        <span class="traffic-text">VERDE — Fluiu bem!</span>
+      </button>
+      <button class="traffic" onclick="selectSig(this,'yellow')" style="cursor:pointer;transition:all .2s">
+        <div class="tlight tl-yellow"></div>
+        <span class="traffic-text">AMARELO — Mais ou menos</span>
+      </button>
+      <button class="traffic" onclick="selectSig(this,'red')" style="cursor:pointer;transition:all .2s">
+        <div class="tlight tl-red"></div>
+        <span class="traffic-text">VERMELHO — Teve problema!</span>
+      </button>
+    </div>
+    <div class="note-label">Por quê?</div>
+    <textarea class="note" rows="3" placeholder="Explique sua escolha..."></textarea>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SESSÃO ══════════════════════════════ -->
+<div class="sec" id="s-session">
+  <div class="hero-banner" style="background:linear-gradient(135deg,#1a1028,#2d1060)">
+    <div class="hero-tag">📋 ROTEIRO DA SESSÃO</div>
+    <div class="hero-title">Plano para<br>amanhã!</div>
+    <div class="hero-desc">Roteiro detalhado para a Lari usar na sessão de amanhã — com a teatralização da Carolina como ponto central. Duração estimada: 50 minutos.</div>
+  </div>
+
+  <!-- overview -->
+  <div class="score-row">
+    <div class="score-pill"><div class="score-val" style="color:var(--yellow)">50'</div><div class="score-lbl">Duração</div></div>
+    <div class="score-pill"><div class="score-val" style="color:var(--pink)">5</div><div class="score-lbl">Etapas</div></div>
+    <div class="score-pill"><div class="score-val" style="color:var(--mint)">🎭</div><div class="score-lbl">Foco: teatralização</div></div>
+  </div>
+
+  <!-- ETAPA 1 -->
+  <div class="session-step">
+    <div class="ss-header" style="background:#fff9d6;border-bottom:2.5px solid var(--ink)">
+      <div class="ss-num" style="background:var(--yellow);color:var(--ink)">1</div>
+      <div>
+        <div class="ss-title">Aquecimento — Check-in da semana</div>
+        <div class="ss-time">⏱ 5 minutos</div>
+      </div>
+    </div>
+    <div class="ss-body">
+      Começar com conversa leve para aquecer o encontro antes de entrar na teatralização.
+      <ul style="margin-top:8px;padding-left:18px;display:flex;flex-direction:column;gap:5px">
+        <li>"Como foi sua semana? Tem algo que queira me contar antes de começar?"</li>
+        <li>"Você se lembrou de observar alguém conversando? Foi fácil ou difícil de escolher quem?"</li>
+        <li>Deixar Carolina conduzir — não apressar para a tarefa.</li>
+      </ul>
+    </div>
+    <div class="ss-tip" style="background:#fff9d6;border-color:var(--yellow)">
+      <span class="tip-icon">💡</span>
+      <div><strong>Por que começar assim:</strong> o check-in contextualiza a sessão e ativa o vínculo. Carolina também terá ansiedade sobre a teatralização — o aquecimento regula isso antes de entrar na tarefa.</div>
+    </div>
+  </div>
+
+  <!-- ETAPA 2 -->
+  <div class="session-step">
+    <div class="ss-header" style="background:#fce4ec;border-bottom:2.5px solid var(--ink)">
+      <div class="ss-num" style="background:var(--pink);color:#fff">2</div>
+      <div>
+        <div class="ss-title">Apresentação da Ficha de Detetive</div>
+        <div class="ss-time">⏱ 8 minutos</div>
+      </div>
+    </div>
+    <div class="ss-body">
+      Antes de teatralizar, Carolina conta o que observou usando a Ficha de Observação.
+      <ul style="margin-top:8px;padding-left:18px;display:flex;flex-direction:column;gap:5px">
+        <li>Perguntar: "Quem você observou? Onde? O que estava acontecendo?"</li>
+        <li>Ouvir com atenção — não interromper, não corrigir ainda.</li>
+        <li>Fazer apenas perguntas de esclarecimento: "Quando você diz X, o que estava acontecendo exatamente?"</li>
+        <li>Ao final: "Quais superpoderes você viu em ação aí?"</li>
+      </ul>
+    </div>
+    <div class="ss-tip" style="background:#fce4ec;border-color:var(--pink)">
+      <span class="tip-icon">🔍</span>
+      <div><strong>O que observar clinicamente:</strong> como Carolina organiza a narrativa? Fornece contexto suficiente? Adota perspectiva do interlocutor ao contar? Menciona estados mentais/emocionais dos personagens? Esses dados são diagnósticos!</div>
+    </div>
+  </div>
+
+  <!-- ETAPA 3 — CENTRAL -->
+  <div class="session-step" style="border-color:var(--purple);box-shadow:5px 5px 0 var(--purple)">
+    <div class="ss-header" style="background:#f3e8ff;border-bottom:2.5px solid var(--ink)">
+      <div class="ss-num" style="background:var(--purple);color:#fff">3</div>
+      <div>
+        <div class="ss-title">🎭 A Teatralização — Etapa Central!</div>
+        <div class="ss-time">⏱ 15–18 minutos</div>
+      </div>
+    </div>
+    <div class="ss-body">
+      <strong>Fase A — Apresentação da cena (5 min)</strong><br>
+      Carolina apresenta os personagens e o contexto. Você ouve sem interromper.<br><br>
+      <strong>Fase B — A cena ao vivo (5–8 min)</strong><br>
+      Carolina faz a teatralização. Duas opções — deixe ela escolher:
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+        <div style="flex:1;min-width:140px;background:#f3e8ff;border:2px solid var(--purple);border-radius:10px;padding:10px">
+          <strong style="color:var(--purple)">Opção A:</strong> Carolina faz os dois personagens sozinha (mais desafiador).
+        </div>
+        <div style="flex:1;min-width:140px;background:#f3e8ff;border:2px solid var(--purple);border-radius:10px;padding:10px">
+          <strong style="color:var(--purple)">Opção B:</strong> Lari faz um personagem e Carolina faz o outro (mais suporte).
+        </div>
+      </div>
+      <strong>Fase C — Inversão de papéis (opcional, 3 min)</strong><br>
+      Se der tempo, trocar os papéis: Carolina vira quem antes era o outro personagem.
+    </div>
+    <div class="ss-tip" style="background:#f3e8ff;border-color:var(--purple)">
+      <span class="tip-icon">🧠</span>
+      <div><strong>Clínico:</strong> durante a teatralização, observar como Carolina representa o ajuste ao interlocutor, se captura o tom emocional dos personagens, e se consegue sustentar uma perspectiva diferente da sua. NÃO corrigir durante a cena — só depois.</div>
+    </div>
+    <div class="ss-tip" style="background:#fff9d6;border-color:var(--yellow)">
+      <span class="tip-icon">⚠️</span>
+      <div><strong>Se Carolina travar ou dizer "não sei":</strong> ofereça andaime suave — "que tal você começar com o que a pessoa A disse primeiro?" ou "você começa com a apresentação dos personagens". Nunca pressione para a atuação "perfeita".</div>
+    </div>
+  </div>
+
+  <!-- ETAPA 4 -->
+  <div class="session-step">
+    <div class="ss-header" style="background:#e0fdf4;border-bottom:2.5px solid var(--ink)">
+      <div class="ss-num" style="background:var(--mint);color:#fff">4</div>
+      <div>
+        <div class="ss-title">Análise juntas — O Sinaleiro</div>
+        <div class="ss-time">⏱ 12 minutos</div>
+      </div>
+    </div>
+    <div class="ss-body">
+      Após a teatralização, analisar a cena juntas usando o Sinaleiro da Conversa.
+    </div>
+
+    <div style="overflow-x:auto;padding:0 18px 14px">
+      <table class="obs-table">
+        <thead>
+          <tr>
+            <th>Superpower</th>
+            <th>Você observou na cena?</th>
+            <th>Verde / Amarelo / Vermelho?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>⏰ Tomada de turno</td><td><textarea class="note" style="min-height:36px;box-shadow:none;font-size:12px" placeholder="O que aconteceu?"></textarea></td><td><textarea class="note" style="min-height:36px;box-shadow:none;font-size:12px" placeholder="🟢 🟡 🔴"></textarea></td></tr>
+          <tr><td>🧵 Manutenção de tópico</td><td><textarea class="note" style="min-height:36px;box-shadow:none;font-size:12px" placeholder="O que aconteceu?"></textarea></td><td><textarea class="note" style="min-height:36px;box-shadow:none;font-size:12px" placeholder="🟢 🟡 🔴"></textarea></td></tr>
+          <tr><td>🪞 Ajuste ao interlocutor</td><td><textarea class="note" style="min-height:36px;box-shadow:none;font-size:12px" placeholder="O que aconteceu?"></textarea></td><td><textarea class="note" style="min-height:36px;box-shadow:none;font-size:12px" placeholder="🟢 🟡 🔴"></textarea></td></tr>
+          <tr><td>🔮 Intenção comunicativa</td><td><textarea class="note" style="min-height:36px;box-shadow:none;font-size:12px" placeholder="O que aconteceu?"></textarea></td><td><textarea class="note" style="min-height:36px;box-shadow:none;font-size:12px" placeholder="🟢 🟡 🔴"></textarea></td></tr>
+          <tr><td>🔧 Reparo conversacional</td><td><textarea class="note" style="min-height:36px;box-shadow:none;font-size:12px" placeholder="O que aconteceu?"></textarea></td><td><textarea class="note" style="min-height:36px;box-shadow:none;font-size:12px" placeholder="🟢 🟡 🔴"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ss-tip" style="background:#e0fdf4;border-color:var(--mint)">
+      <span class="tip-icon">🌊</span>
+      <div><strong>Perguntas guia para a análise:</strong> "Por que você acha que a pessoa agiu assim?" · "Como a outra pessoa se sentiu nesse momento?" · "O que você faria diferente?" · "Você já passou por algo parecido?"</div>
+    </div>
+  </div>
+
+  <!-- ETAPA 5 -->
+  <div class="session-step">
+    <div class="ss-header" style="background:#fff0e6;border-bottom:2.5px solid var(--ink)">
+      <div class="ss-num" style="background:var(--orange);color:#fff">5</div>
+      <div>
+        <div class="ss-title">Encerramento + Nova Missão</div>
+        <div class="ss-time">⏱ 7 minutos</div>
+      </div>
+    </div>
+    <div class="ss-body">
+      Consolidar o aprendido e combinar a missão da próxima semana.
+      <ul style="margin-top:8px;padding-left:18px;display:flex;flex-direction:column;gap:5px">
+        <li>"O que você aprendeu hoje sobre conversas que você não sabia antes?"</li>
+        <li>"Qual superpower você acha que precisa treinar mais?"</li>
+        <li>"Tem alguma situação real sua que se parece com o que a gente viu hoje?"</li>
+      </ul>
+    </div>
+
+    <div style="padding:0 18px 14px">
+      <div style="font-family:'Bangers',cursive;font-size:16px;letter-spacing:.04em;margin-bottom:10px">💼 Missão da próxima semana — escolher 1:</div>
+      <div class="tag-row" id="missionTags">
+        <div class="tag" onclick="this.classList.toggle('sel')">🕵️ Observar + anotar no Diário</div>
+        <div class="tag" onclick="this.classList.toggle('sel')">💬 Usar 1 reparo conversacional real</div>
+        <div class="tag" onclick="this.classList.toggle('sel')">👁️ Perceber uma intenção nas entrelinhas</div>
+        <div class="tag" onclick="this.classList.toggle('sel')">🎯 Manter tópico por 3 minutos</div>
+        <div class="tag" onclick="this.classList.toggle('sel')">🪞 Ajustar tom em 2 situações diferentes</div>
+        <div class="tag" onclick="this.classList.toggle('sel')">🎭 Observar + teatralizar novamente</div>
+      </div>
+      <div class="note-label">✏️ Anotar a missão combinada:</div>
+      <textarea class="note" rows="2" placeholder="Missão da Carolina para a próxima semana..."></textarea>
+    </div>
+
+    <div class="ss-tip" style="background:#e0fdf4;border-color:var(--mint)">
+      <span class="tip-icon">🎯</span>
+      <div><strong>Nota clínica:</strong> registrar após a sessão — como Carolina representou os personagens? Conseguiu capturar estados emocionais? Mostrou flexibilidade de perspectiva? O que sugere dificuldade pragmática estrutural vs. ansiedade de performance? Esses dados alimentam o plano terapêutico.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Navigation
+const SECS=['intro','rules','lights','mission','session'];
+function go(id){
+  SECS.forEach(s=>{
+    document.getElementById('s-'+s).classList.remove('active');
+  });
+  document.getElementById('s-'+id).classList.add('active');
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',SECS[i]===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Traffic light game
+const gameData=[
+  {text:"Ana fez uma pergunta e esperou a amiga terminar de responder antes de falar de novo.",correct:"green"},
+  {text:"João estava contando sobre o fim de semana e, no meio da frase, a colega começou a falar sobre outra coisa.",correct:"red"},
+  {text:"Bia respondeu 'hm' para tudo que a professora disse, sem fazer nenhuma pergunta ou comentário.",correct:"yellow"},
+  {text:"Lucas percebeu que o amigo ficou quieto após a piada e pediu desculpas — 'Espera, foi sem querer, desculpa!'",correct:"green"},
+  {text:"Carla usou as mesmas gírias com a avó que usa com as amigas da escola.",correct:"yellow"},
+  {text:"Pedro não percebeu que a professora disse 'está bom...' com um tom que significava 'isso não está bom'.",correct:"red"},
+];
+const gameEl=document.getElementById('gameItems');
+gameData.forEach((item,i)=>{
+  const d=document.createElement('div');
+  d.style.cssText='background:#fff;border:2.5px solid #1a1028;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:3px 3px 0 #1a1028';
+  d.innerHTML=`
+    <p style="font-size:14px;font-weight:700;color:#333;margin-bottom:10px">${item.text}</p>
+    <div style="display:flex;gap:8px">
+      <button onclick="checkGame(this,'green','${item.correct}')" style="flex:1;padding:8px;background:#00c8a0;border:2.5px solid #1a1028;border-radius:8px;font-family:'Bangers',cursive;font-size:13px;letter-spacing:.05em;cursor:pointer;color:#fff;box-shadow:2px 2px 0 #1a1028">🟢 VERDE</button>
+      <button onclick="checkGame(this,'yellow','${item.correct}')" style="flex:1;padding:8px;background:#ffd93d;border:2.5px solid #1a1028;border-radius:8px;font-family:'Bangers',cursive;font-size:13px;letter-spacing:.05em;cursor:pointer;color:#1a1028;box-shadow:2px 2px 0 #1a1028">🟡 AMARELO</button>
+      <button onclick="checkGame(this,'red','${item.correct}')" style="flex:1;padding:8px;background:#ef4444;border:2.5px solid #1a1028;border-radius:8px;font-family:'Bangers',cursive;font-size:13px;letter-spacing:.05em;cursor:pointer;color:#fff;box-shadow:2px 2px 0 #1a1028">🔴 VERMELHO</button>
+    </div>
+    <div id="gfb-${i}" style="margin-top:8px;font-size:13px;font-weight:700;display:none;padding:8px 12px;border-radius:8px"></div>`;
+  gameEl.appendChild(d);
+});
+const gameScore=[0,0];
+function checkGame(btn,choice,correct){
+  const i=Array.from(gameEl.children).indexOf(btn.closest('div[style]'));
+  const fb=document.getElementById('gfb-'+i);
+  const btns=btn.parentElement.querySelectorAll('button');
+  btns.forEach(b=>b.disabled=true);
+  if(choice===correct){
+    fb.style.cssText='margin-top:8px;font-size:13px;font-weight:700;display:block;padding:8px 12px;border-radius:8px;background:#e0fdf4;color:#00c8a0;border:2px solid #00c8a0';
+    fb.textContent='✅ Isso mesmo! Boa observação!';
+  } else {
+    fb.style.cssText='margin-top:8px;font-size:13px;font-weight:700;display:block;padding:8px 12px;border-radius:8px;background:#fee2e2;color:#ef4444;border:2px solid #ef4444';
+    const labels={green:'VERDE 🟢',yellow:'AMARELO 🟡',red:'VERMELHO 🔴'};
+    fb.textContent=`Quase! A resposta é ${labels[correct]}. Vamos conversar sobre por quê?`;
+  }
+}
+
+// Traffic light selector
+function selectSig(btn,col){
+  document.querySelectorAll('.traffic').forEach(b=>{
+    b.style.opacity='0.5';b.style.transform='scale(0.97)';
+  });
+  btn.style.opacity='1';btn.style.transform='scale(1.04)';
+}
+</script>
+</body>
+</html>
